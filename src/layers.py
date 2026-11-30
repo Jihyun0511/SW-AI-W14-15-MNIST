@@ -16,7 +16,7 @@ import numpy as np
 
 class Affine:
     """
-    완전연결층(Fully Connected Layer).
+    완전연결층(Fully Connected Layer): 인접하는 계층의 모든 뉴런과 연결되어 있는 계층
 
     수식은 y = x @ W + b 입니다.
     MNIST에서는 784개 픽셀을 은닉층 차원으로, 은닉층을 10개 클래스로 선형 변환합니다.
@@ -49,8 +49,9 @@ class Affine:
             x (4, 784) @ W (784, 128) -> (4, 128), 여기에 b (128,)가 각 행에 더해집니다.
         """
         # TODO 1: backward에서 다시 써야 하므로 입력 x를 self.x에 저장하세요.
+        self.x = x
         # TODO 2: x @ W + b 를 계산해 반환하세요. b는 broadcasting으로 모든 행에 더해집니다.
-        raise NotImplementedError("Affine.forward를 구현하세요.")
+        return x @ self.W + self.b
 
     def backward(self, dout):
         """
