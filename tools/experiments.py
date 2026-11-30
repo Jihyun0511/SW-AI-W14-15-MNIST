@@ -1168,12 +1168,14 @@ def plot_optimizer_lr(results, path):
         return
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
     optimizers = list(dict.fromkeys(r["config"]["optimizer"] for r in results))
+    all_lrs = sorted({r["config"]["lr"] for r in results})
+    best_by_optimizer = {}
     for optimizer in optimizers:
         subset = sorted(
             (r for r in results if r["config"]["optimizer"] == optimizer),
             key=lambda r: r["config"]["lr"],
         )
-        axes[0].plot(
+        line, = axes[0].plot(
             [r["config"]["lr"] for r in subset],
             [r["test_accuracy"] for r in subset],
             marker="o", label=optimizer,
@@ -1183,11 +1185,28 @@ def plot_optimizer_lr(results, path):
             [r["train_loss"] for r in subset],
             marker="o", label=optimizer,
         )
+        best = max(subset, key=lambda r: r["test_accuracy"])
+        best_by_optimizer[optimizer] = best
+        axes[0].scatter(
+            [best["config"]["lr"]], [best["test_accuracy"]],
+            marker="*", s=180, color=line.get_color(), zorder=5,
+        )
     for axis in axes:
         axis.set_xscale("log")
-        axis.set_xlabel("Learning rate")
+        axis.set_xticks(all_lrs)
+        axis.set_xticklabels([f"{lr:g}" for lr in all_lrs])
+        axis.set_xlabel("Learning rate (log scale)")
         axis.grid(alpha=0.3)
         axis.legend(fontsize=8)
+    best_lines = ["★ = best lr"]
+    for optimizer in optimizers:
+        best = best_by_optimizer[optimizer]
+        best_lines.append(f"{optimizer}: {best['config']['lr']:g}")
+    axes[0].text(
+        0.98, 0.02, "\n".join(best_lines),
+        transform=axes[0].transAxes, ha="right", va="bottom", fontsize=7,
+        bbox=dict(boxstyle="round", facecolor="white", alpha=0.85, edgecolor="0.8"),
+    )
     axes[0].set_ylabel("Test accuracy (%)")
     axes[0].set_title("Test accuracy vs learning rate")
     axes[1].set_ylabel("Train loss")

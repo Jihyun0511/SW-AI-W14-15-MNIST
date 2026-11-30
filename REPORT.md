@@ -169,6 +169,7 @@ train loss는 epoch 동안의 batch loss 평균이고, test accuracy는 epoch �
 - SGD 0.1 baseline은 97.05%, SGD도 0.5로 올리면 97.51%입니다.
 - Momentum/Adam/AdaGrad는 10 epoch 안에 더 빨리 수렴합니다.
 - Adam은 lr=0.05에서 93.14%로 크게 떨어져 high learning rate에 민감합니다.
+- 그래프의 x축은 log scale이고, ★가 각 optimizer의 best lr입니다. **Momentum(주황)은 0.05, Adam(빨강)은 0.001**입니다.
 
 ![optimizer curves](experiments/plots/06_optimizer_curves.png)
 
