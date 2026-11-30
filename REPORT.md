@@ -111,7 +111,6 @@ train loss는 epoch 동안의 batch loss 평균이고, test accuracy는 epoch �
 
 | 출처 | 질문·참고 내용 | 먼저 시도한 것 | 직접 검증한 방법 |
 | --- | --- | --- | --- |
-| AI | `Affine`, `ReLU`, `SoftmaxWithLoss`, `SGD`, `train()` 구현 | README의 AI 활용 방침과 테스트 조건을 확인한 뒤 AI에 구현을 요청 | `pytest tests/ -q` 36 passed, gradient check 최대 상대 오차 0.00e+00 |
 | AI | 수식과 shape 설명 | 작은 배열과 shape trace로 중간값 확인 | `python tools/selfcheck.py --all` |
 | AI | 비교 실험 설계와 결과 분석 | 고정 baseline을 먼저 재현 | 150+ run, 18개 plot, `experiments/` |
 | 교재 | 『밑바닥부터 시작하는 딥러닝』 1~6장의 Affine/ReLU/Softmax/역전파 | 해당 절의 수식과 shape을 정리 | 코드, 단위 테스트, gradient check로 대조 |
