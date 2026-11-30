@@ -1,0 +1,50 @@
+[
+  {
+    "activation": "relu",
+    "init": "he",
+    "use_batchnorm": false,
+    "train_accuracy": 97.72,
+    "test_accuracy": 97.05,
+    "test_loss": 0.09677491737407642
+  },
+  {
+    "activation": "relu",
+    "init": "he",
+    "use_batchnorm": true,
+    "train_accuracy": 99.25,
+    "test_accuracy": 97.78999999999999,
+    "test_loss": 0.07612751683795255
+  },
+  {
+    "activation": "tanh",
+    "init": "xavier",
+    "use_batchnorm": false,
+    "train_accuracy": 96.65,
+    "test_accuracy": 96.14,
+    "test_loss": 0.12953745079231957
+  },
+  {
+    "activation": "tanh",
+    "init": "xavier",
+    "use_batchnorm": true,
+    "train_accuracy": 98.24000000000001,
+    "test_accuracy": 96.58,
+    "test_loss": 0.11595264314175492
+  },
+  {
+    "activation": "sigmoid",
+    "init": "xavier",
+    "use_batchnorm": false,
+    "train_accuracy": 92.88166666666666,
+    "test_accuracy": 93.13,
+    "test_loss": 0.24489871740773853
+  },
+  {
+    "activation": "sigmoid",
+    "init": "xavier",
+    "use_batchnorm": true,
+    "train_accuracy": 94.72833333333334,
+    "test_accuracy": 94.11,
+    "test_loss": 0.21154634243280343
+  }
+]

@@ -1,0 +1,71 @@
+=== Stage 1: activation x optimizer ===
+[ 1] s1|relu|momentum|lr=0.05                             test  98.33%  train 100.00%  loss 0.0627  (13.6s)
+[ 2] s1|relu|adam|lr=0.001                                test  97.89%  train  99.87%  loss 0.0914  (22.4s)
+[ 3] s1|relu|sgd|lr=0.5                                   test  98.36%  train 100.00%  loss 0.0652  (11.0s)
+[ 4] s1|relu|adagrad|lr=0.05                              test  98.18%  train 100.00%  loss 0.0672  (15.7s)
+[ 5] s1|leaky_relu|momentum|lr=0.05                       test  98.35%  train 100.00%  loss 0.0658  (11.6s)
+[ 6] s1|leaky_relu|adam|lr=0.001                          test  98.08%  train  99.94%  loss 0.0870  (20.4s)
+[ 7] s1|leaky_relu|sgd|lr=0.5                             test  98.35%  train 100.00%  loss 0.0624  (9.5s)
+[ 8] s1|leaky_relu|adagrad|lr=0.05                        test  98.04%  train 100.00%  loss 0.0680  (14.4s)
+[ 9] s1|tanh|momentum|lr=0.05                             test  98.13%  train 100.00%  loss 0.0667  (12.2s)
+[10] s1|tanh|adam|lr=0.001                                test  97.79%  train  99.72%  loss 0.0934  (20.9s)
+[11] s1|tanh|sgd|lr=0.5                                   test  98.14%  train 100.00%  loss 0.0657  (10.0s)
+[12] s1|tanh|adagrad|lr=0.05                              test  97.96%  train  99.99%  loss 0.0656  (14.8s)
+stage 1 best: {'label': 's1|relu|sgd|lr=0.5', 'activation': 'relu', 'optimizer': 'sgd', 'lr': 0.5, 'hidden_size': 256, 'batch_size': 64, 'epochs': 20, 'use_batchnorm': False, 'use_dropout': False, 'dropout_ratio': 0.2, 'weight_decay': 0.0, 'train_accuracy': 100.0, 'test_accuracy': 98.36, 'test_loss': 0.06517273021440902, 'elapsed_sec': 10.869848083995748}
+=== Stage 2: hidden x batch ===
+[13] s2|relu|sgd|h=128|b=32                               test  98.19%  train  99.99%  loss 0.0951  (7.8s)
+[14] s2|relu|sgd|h=128|b=64                               test  98.33%  train 100.00%  loss 0.0726  (6.5s)
+[15] s2|relu|sgd|h=128|b=128                              test  98.04%  train  99.99%  loss 0.0683  (5.7s)
+[16] s2|relu|sgd|h=256|b=32                               test  98.40%  train 100.00%  loss 0.0725  (13.2s)
+[17] s2|relu|sgd|h=256|b=64                               test  98.36%  train 100.00%  loss 0.0652  (10.9s)
+[18] s2|relu|sgd|h=256|b=128                              test  98.28%  train 100.00%  loss 0.0612  (13.3s)
+[19] s2|relu|sgd|h=512|b=32                               test  98.58%  train 100.00%  loss 0.0657  (27.9s)
+[20] s2|relu|sgd|h=512|b=64                               test  98.47%  train 100.00%  loss 0.0586  (46.7s)
+[21] s2|relu|sgd|h=512|b=128                              test  98.33%  train 100.00%  loss 0.0566  (30.1s)
+stage 2 best: {'label': 's2|relu|sgd|h=512|b=32', 'activation': 'relu', 'optimizer': 'sgd', 'lr': 0.5, 'hidden_size': 512, 'batch_size': 32, 'epochs': 20, 'use_batchnorm': False, 'use_dropout': False, 'dropout_ratio': 0.2, 'weight_decay': 0.0, 'train_accuracy': 100.0, 'test_accuracy': 98.58, 'test_loss': 0.0656560336904071, 'elapsed_sec': 27.595570374978706}
+=== Stage 3: learning rate ===
+[22] s3|relu|sgd|lr=0.3|h=512|b=32                        test  98.56%  train 100.00%  loss 0.0576  (28.5s)
+[23] s3|relu|sgd|lr=0.5|h=512|b=32                        test  98.58%  train 100.00%  loss 0.0657  (27.5s)
+[24] s3|relu|sgd|lr=1|h=512|b=32                          test  97.22%  train  98.99%  loss 0.2241  (25.8s)
+stage 3 best: {'label': 's2|relu|sgd|h=512|b=32', 'activation': 'relu', 'optimizer': 'sgd', 'lr': 0.5, 'hidden_size': 512, 'batch_size': 32, 'epochs': 20, 'use_batchnorm': False, 'use_dropout': False, 'dropout_ratio': 0.2, 'weight_decay': 0.0, 'train_accuracy': 100.0, 'test_accuracy': 98.58, 'test_loss': 0.0656560336904071, 'elapsed_sec': 27.595570374978706}
+=== Stage 4: regularization ===
+[25] s4|bn|relu|sgd|lr=0.5|h=512|b=32                     test  98.46%  train  99.95%  loss 0.0678  (34.2s)
+[26] s4|dropout=0.2|relu|sgd|lr=0.5|h=512|b=32            test  98.15%  train  99.85%  loss 0.0947  (30.9s)
+[27] s4|dropout=0.5|relu|sgd|lr=0.5|h=512|b=32            test  97.71%  train  99.31%  loss 0.1037  (30.5s)
+[28] s4|bn+dropout=0.2|relu|sgd|lr=0.5|h=512|b=32         test  98.42%  train  99.96%  loss 0.0599  (38.7s)
+[29] s4|wd=1e-4|relu|sgd|lr=0.5|h=512|b=32                test  98.18%  train  99.77%  loss 0.0576  (36.7s)
+stage 4 best: {'label': 's2|relu|sgd|h=512|b=32', 'activation': 'relu', 'optimizer': 'sgd', 'lr': 0.5, 'hidden_size': 512, 'batch_size': 32, 'epochs': 20, 'use_batchnorm': False, 'use_dropout': False, 'dropout_ratio': 0.2, 'weight_decay': 0.0, 'train_accuracy': 100.0, 'test_accuracy': 98.58, 'test_loss': 0.0656560336904071, 'elapsed_sec': 27.595570374978706}
+=== Stage 5: 30 epochs ===
+[30] s5|30ep|relu|sgd|lr=0.5|h=512|b=32                   test  98.58%  train 100.00%  loss 0.0672  (43.6s)
+
+=== Top 10 ===
+s2|relu|sgd|h=512|b=32                                                 test  98.58% loss 0.0657
+s3|relu|sgd|lr=0.5|h=512|b=32                                          test  98.58% loss 0.0657
+s5|30ep|relu|sgd|lr=0.5|h=512|b=32                                     test  98.58% loss 0.0672
+s3|relu|sgd|lr=0.3|h=512|b=32                                          test  98.56% loss 0.0576
+s2|relu|sgd|h=512|b=64                                                 test  98.47% loss 0.0586
+s4|bn|relu|sgd|lr=0.5|h=512|b=32                                       test  98.46% loss 0.0678
+s4|bn+dropout=0.2|relu|sgd|lr=0.5|h=512|b=32                           test  98.42% loss 0.0599
+s2|relu|sgd|h=256|b=32                                                 test  98.40% loss 0.0725
+s1|relu|sgd|lr=0.5                                                     test  98.36% loss 0.0652
+s2|relu|sgd|h=256|b=64                                                 test  98.36% loss 0.0652
+
+best: {
+  "label": "s2|relu|sgd|h=512|b=32",
+  "activation": "relu",
+  "optimizer": "sgd",
+  "lr": 0.5,
+  "hidden_size": 512,
+  "batch_size": 32,
+  "epochs": 20,
+  "use_batchnorm": false,
+  "use_dropout": false,
+  "dropout_ratio": 0.2,
+  "weight_decay": 0.0,
+  "train_accuracy": 100.0,
+  "test_accuracy": 98.58,
+  "test_loss": 0.0656560336904071,
+  "elapsed_sec": 27.595570374978706
+}
+
+결과: /Users/ldcldc/jungle/MNIST/experiments/joint_search.csv

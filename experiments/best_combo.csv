@@ -1,0 +1,4 @@
+label,optimizer,lr,hidden_size,batch_size,epochs,use_batchnorm,train_accuracy,test_accuracy,test_loss,elapsed_sec
+adam|hidden=256|batch=128|20ep,adam,0.001,256,128,20,False,99.88666666666667,97.92999999999999,0.08512176890657563,22.482916499953717
+momentum|hidden=256|batch=64|20ep,momentum,0.05,256,64,20,False,100.0,98.33,0.0627209714757437,12.858423166966531
+sgd+bn|hidden=256|batch=64|20ep,sgd,0.5,256,64,20,True,99.93166666666666,98.28,0.07028068239468639,13.615562791994307

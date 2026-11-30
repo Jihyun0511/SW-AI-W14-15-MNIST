@@ -1,0 +1,41 @@
+[
+  {
+    "label": "adam|hidden=256|batch=128|20ep",
+    "optimizer": "adam",
+    "lr": 0.001,
+    "hidden_size": 256,
+    "batch_size": 128,
+    "epochs": 20,
+    "use_batchnorm": false,
+    "train_accuracy": 99.88666666666667,
+    "test_accuracy": 97.92999999999999,
+    "test_loss": 0.08512176890657563,
+    "elapsed_sec": 22.482916499953717
+  },
+  {
+    "label": "momentum|hidden=256|batch=64|20ep",
+    "optimizer": "momentum",
+    "lr": 0.05,
+    "hidden_size": 256,
+    "batch_size": 64,
+    "epochs": 20,
+    "use_batchnorm": false,
+    "train_accuracy": 100.0,
+    "test_accuracy": 98.33,
+    "test_loss": 0.0627209714757437,
+    "elapsed_sec": 12.858423166966531
+  },
+  {
+    "label": "sgd+bn|hidden=256|batch=64|20ep",
+    "optimizer": "sgd",
+    "lr": 0.5,
+    "hidden_size": 256,
+    "batch_size": 64,
+    "epochs": 20,
+    "use_batchnorm": true,
+    "train_accuracy": 99.93166666666666,
+    "test_accuracy": 98.28,
+    "test_loss": 0.07028068239468639,
+    "elapsed_sec": 13.615562791994307
+  }
+]

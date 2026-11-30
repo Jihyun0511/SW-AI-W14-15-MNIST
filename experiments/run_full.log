@@ -1,0 +1,160 @@
+loading MNIST...
+train (60000, 784), test (10000, 784), mode=full, groups=['activation', 'optimizer', 'batchnorm', 'regularization', 'hidden', 'lr', 'batch', 'epochs']
+
+### activation ###
+[activation  1/25] act=relu|init=he             test  97.05% loss 0.0968 (2.95s)
+[activation  2/25] act=relu|init=xavier         test  96.99% loss 0.0992 (2.89s)
+[activation  3/25] act=relu|init=small          test  96.55% loss 0.1157 (2.87s)
+[activation  4/25] act=relu|init=large          test  96.83% loss 0.1053 (2.95s)
+[activation  5/25] act=relu|init=zeros          test  11.35% loss 2.3013 (2.47s)
+[activation  6/25] act=leaky_relu|init=he       test  97.01% loss 0.0975 (2.47s)
+[activation  7/25] act=leaky_relu|init=xavier   test  97.00% loss 0.1001 (2.47s)
+[activation  8/25] act=leaky_relu|init=small    test  96.55% loss 0.1166 (2.47s)
+[activation  9/25] act=leaky_relu|init=large    test  96.82% loss 0.1064 (2.45s)
+[activation 10/25] act=leaky_relu|init=zeros    test  11.35% loss 2.3013 (2.48s)
+[activation 11/25] act=sigmoid|init=he          test  93.17% loss 0.2414 (4.30s)
+[activation 12/25] act=sigmoid|init=xavier      test  93.13% loss 0.2449 (4.28s)
+[activation 13/25] act=sigmoid|init=small       test  92.68% loss 0.2572 (4.29s)
+[activation 14/25] act=sigmoid|init=large       test  93.11% loss 0.2411 (4.33s)
+[activation 15/25] act=sigmoid|init=zeros       test  34.29% loss 1.6304 (2.81s)
+[activation 16/25] act=tanh|init=he             test  96.36% loss 0.1243 (2.66s)
+[activation 17/25] act=tanh|init=xavier         test  96.14% loss 0.1295 (2.66s)
+[activation 18/25] act=tanh|init=small          test  95.97% loss 0.1360 (2.65s)
+[activation 19/25] act=tanh|init=large          test  96.36% loss 0.1257 (2.69s)
+[activation 20/25] act=tanh|init=zeros          test  11.35% loss 2.3013 (2.66s)
+[activation 21/25] act=linear|init=he           test  92.30% loss 0.2747 (2.29s)
+[activation 22/25] act=linear|init=xavier       test  92.18% loss 0.2740 (2.27s)
+[activation 23/25] act=linear|init=small        test  92.21% loss 0.2736 (2.28s)
+[activation 24/25] act=linear|init=large        test  92.21% loss 0.2766 (2.28s)
+[activation 25/25] act=linear|init=zeros        test  11.35% loss 2.3013 (2.28s)
+
+### optimizer ###
+[optimizer  1/16] opt=sgd|lr=0.001             test  85.98% loss 0.6317 (2.89s)
+[optimizer  2/16] opt=sgd|lr=0.01              test  92.64% loss 0.2638 (2.82s)
+[optimizer  3/16] opt=sgd|lr=0.1               test  97.05% loss 0.0968 (2.88s)
+[optimizer  4/16] opt=sgd|lr=0.5               test  97.51% loss 0.0755 (2.92s)
+[optimizer  5/16] opt=momentum|lr=0.001        test  92.59% loss 0.2639 (3.05s)
+[optimizer  6/16] opt=momentum|lr=0.01         test  97.03% loss 0.0971 (3.11s)
+[optimizer  7/16] opt=momentum|lr=0.05         test  97.94% loss 0.0682 (3.15s)
+[optimizer  8/16] opt=momentum|lr=0.1          test  97.76% loss 0.0796 (3.08s)
+[optimizer  9/16] opt=adagrad|lr=0.001         test  92.53% loss 0.2777 (3.32s)
+[optimizer 10/16] opt=adagrad|lr=0.01          test  96.97% loss 0.0996 (3.43s)
+[optimizer 11/16] opt=adagrad|lr=0.05          test  97.75% loss 0.0756 (3.34s)
+[optimizer 12/16] opt=adagrad|lr=0.1           test  97.31% loss 0.0879 (3.24s)
+[optimizer 13/16] opt=adam|lr=0.0001           test  95.17% loss 0.1692 (4.05s)
+[optimizer 14/16] opt=adam|lr=0.001            test  97.87% loss 0.0713 (4.17s)
+[optimizer 15/16] opt=adam|lr=0.01             test  96.76% loss 0.1631 (3.96s)
+[optimizer 16/16] opt=adam|lr=0.05             test  93.14% loss 0.3398 (3.74s)
+
+### batchnorm ###
+[batchnorm  1/6] act=relu|bn=False            test  97.87% loss 0.0713 (4.15s)
+[batchnorm  2/6] act=relu|bn=True             test  97.67% loss 0.0810 (4.95s)
+[batchnorm  3/6] act=tanh|bn=False            test  97.64% loss 0.0756 (3.90s)
+[batchnorm  4/6] act=tanh|bn=True             test  96.97% loss 0.0983 (4.65s)
+[batchnorm  5/6] act=sigmoid|bn=False         test  96.94% loss 0.1016 (5.52s)
+[batchnorm  6/6] act=sigmoid|bn=True          test  96.30% loss 0.1307 (6.30s)
+
+### regularization ###
+[regularization  1/7] none                   train 100.00% test  90.36% gap  9.64
+[regularization  2/7] dropout=0.2            train 100.00% test  90.57% gap  9.43
+[regularization  3/7] dropout=0.5            train  99.70% test  90.70% gap  9.00
+[regularization  4/7] wd=1e-4                train 100.00% test  90.23% gap  9.77
+[regularization  5/7] wd=1e-3                train 100.00% test  90.21% gap  9.79
+[regularization  6/7] wd=1e-2                train  99.20% test  89.79% gap  9.41
+[regularization  7/7] dropout=0.2+wd=1e-3    train 100.00% test  90.51% gap  9.49
+
+### hidden ###
+[hidden  1/6] hidden=16        test  94.96% params 12,730 (1.28s)
+[hidden  2/6] hidden=32        test  96.27% params 25,450 (1.66s)
+[hidden  3/6] hidden=64        test  97.12% params 50,890 (2.40s)
+[hidden  4/6] hidden=128       test  97.87% params 101,770 (4.02s)
+[hidden  5/6] hidden=256       test  98.02% params 203,530 (9.14s)
+[hidden  6/6] hidden=512       test  97.98% params 407,050 (19.78s)
+
+### lr ###
+[lr  1/10] opt=sgd|lr=0.001         test  85.98% train_loss 0.6594
+[lr  2/10] opt=sgd|lr=0.01          test  92.64% train_loss 0.2734
+[lr  3/10] opt=sgd|lr=0.05          test  96.01% train_loss 0.1331
+[lr  4/10] opt=sgd|lr=0.1           test  97.05% train_loss 0.0840
+[lr  5/10] opt=sgd|lr=0.5           test  97.51% train_loss 0.0256
+[lr  6/10] opt=sgd|lr=1             test  97.41% train_loss 0.0250
+[lr  7/10] opt=adam|lr=0.0001       test  95.17% train_loss 0.1665
+[lr  8/10] opt=adam|lr=0.001        test  97.87% train_loss 0.0244
+[lr  9/10] opt=adam|lr=0.01         test  96.76% train_loss 0.0427
+[lr 10/10] opt=adam|lr=0.05         test  93.14% train_loss 0.2561
+
+### batch ###
+[batch  1/6] batch=16       test  97.74% time 5.72s
+[batch  2/6] batch=32       test  97.59% time 4.01s
+[batch  3/6] batch=64       test  97.65% time 3.14s
+[batch  4/6] batch=128      test  97.05% time 2.75s
+[batch  5/6] batch=256      test  95.95% time 2.86s
+[batch  6/6] batch=512      test  94.53% time 2.11s
+
+### epochs ###
+[epochs  1/5] epochs=1       test  92.53% last_train_loss 0.4561
+[epochs  2/5] epochs=2       test  93.75% last_train_loss 0.2478
+[epochs  3/5] epochs=5       test  96.15% last_train_loss 0.1464
+[epochs  4/5] epochs=10      test  97.05% last_train_loss 0.0903
+[epochs  5/5] epochs=20      test  97.60% last_train_loss 0.0493
+
+전체 실행 시간: 273.9s
+결과: /Users/ldcldc/jungle/MNIST/experiments
+
+=== Top results by group ===
+
+[activation]
+  act=relu|init=he                       test  97.05% train  97.72%
+  act=leaky_relu|init=he                 test  97.01% train  97.69%
+  act=leaky_relu|init=xavier             test  97.00% train  97.55%
+  act=relu|init=xavier                   test  96.99% train  97.59%
+  act=relu|init=large                    test  96.83% train  97.39%
+
+[optimizer]
+  opt=momentum|lr=0.05                   test  97.94% train  99.46%
+  opt=adam|lr=0.001                      test  97.87% train  99.41%
+  opt=momentum|lr=0.1                    test  97.76% train  99.77%
+  opt=adagrad|lr=0.05                    test  97.75% train  99.15%
+  opt=sgd|lr=0.5                         test  97.51% train  99.25%
+
+[batchnorm]
+  act=relu|bn=False                      test  97.87% train  99.41%
+  act=relu|bn=True                       test  97.67% train  99.74%
+  act=tanh|bn=False                      test  97.64% train  99.33%
+  act=tanh|bn=True                       test  96.97% train  99.53%
+  act=sigmoid|bn=False                   test  96.94% train  97.91%
+
+[regularization]
+  dropout=0.5                            test  90.70% train  99.70%
+  dropout=0.2                            test  90.57% train 100.00%
+  dropout=0.2+wd=1e-3                    test  90.51% train 100.00%
+  none                                   test  90.36% train 100.00%
+  wd=1e-4                                test  90.23% train 100.00%
+
+[hidden]
+  hidden=256                             test  98.02% train  99.75%
+  hidden=512                             test  97.98% train  99.78%
+  hidden=128                             test  97.87% train  99.41%
+  hidden=64                              test  97.12% train  98.56%
+  hidden=32                              test  96.27% train  97.30%
+
+[lr]
+  opt=adam|lr=0.001                      test  97.87% train  99.41%
+  opt=sgd|lr=0.5                         test  97.51% train  99.25%
+  opt=sgd|lr=1                           test  97.41% train  99.20%
+  opt=sgd|lr=0.1                         test  97.05% train  97.72%
+  opt=adam|lr=0.01                       test  96.76% train  98.67%
+
+[batch]
+  batch=16                               test  97.74% train  99.58%
+  batch=64                               test  97.65% train  98.62%
+  batch=32                               test  97.59% train  99.21%
+  batch=128                              test  97.05% train  97.72%
+  batch=256                              test  95.95% train  96.35%
+
+[epochs]
+  epochs=20                              test  97.60% train  98.85%
+  epochs=10                              test  97.05% train  97.72%
+  epochs=5                               test  96.15% train  96.29%
+  epochs=2                               test  93.75% train  93.84%
+  epochs=1                               test  92.53% train  92.33%

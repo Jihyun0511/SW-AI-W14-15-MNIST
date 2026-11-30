@@ -44,7 +44,9 @@ class SGD:
             배열 내용을 직접 바꾸는 방식으로 구현하세요. (예: -= 연산자)
         """
         # TODO: params의 모든 key에 대해 gradient 반대 방향으로 제자리 갱신하세요.
-        raise NotImplementedError("SGD.update를 구현하세요.")
+
+        for key in params:
+            params[key] -= self.lr * grads[key]
 
 
 class Adam:
@@ -82,3 +84,72 @@ class Adam:
             m_hat = self.m[key] / bias1
             v_hat = self.v[key] / bias2
             params[key] -= self.lr * m_hat / (np.sqrt(v_hat) + self.eps)
+
+
+class Momentum:
+    """Momentum SGD. (실험용 추가 구현 - 필수 과제 범위 아님)
+
+    이전 update 방향을 관성처럼 유지해 좁은 골짜기에서 진동을 줄입니다.
+
+        v = momentum * v - lr * grad
+        param += v
+    """
+
+    def __init__(self, lr=0.05, momentum=0.9):
+        self.lr = lr
+        self.momentum = momentum
+        self.v = {}
+
+    def update(self, params, grads):
+        if not self.v:
+            for key, param in params.items():
+                self.v[key] = np.zeros_like(param)
+
+        for key in params:
+            self.v[key] = self.momentum * self.v[key] - self.lr * grads[key]
+            params[key] += self.v[key]
+
+
+class AdaGrad:
+    """AdaGrad. (실험용 추가 구현 - 필수 과제 범위 아님)
+
+    지금까지 gradient 제곱의 누적합으로 파라미터별 학습률을 줄입니다.
+
+        h += grad ** 2
+        param -= lr * grad / (sqrt(h) + eps)
+    """
+
+    def __init__(self, lr=0.01, eps=1e-8):
+        self.lr = lr
+        self.eps = eps
+        self.h = {}
+
+    def update(self, params, grads):
+        if not self.h:
+            for key, param in params.items():
+                self.h[key] = np.zeros_like(param)
+
+        for key in params:
+            self.h[key] += grads[key] * grads[key]
+            params[key] -= self.lr * grads[key] / (np.sqrt(self.h[key]) + self.eps)
+
+
+class WeightDecay:
+    """L2 weight decay wrapper. (실험용 추가 구현 - 필수 과제 범위 아님)
+
+    W로 시작하는 가중치에만 weight_decay * param을 gradient에 더한 뒤
+    감싼 optimizer로 갱신합니다. bias와 BatchNorm 파라미터는 감쇠하지 않습니다.
+    """
+
+    def __init__(self, optimizer, weight_decay=1e-4):
+        self.optimizer = optimizer
+        self.weight_decay = weight_decay
+
+    def update(self, params, grads):
+        adjusted = {}
+        for key, grad in grads.items():
+            if key.startswith("W"):
+                adjusted[key] = grad + self.weight_decay * params[key]
+            else:
+                adjusted[key] = grad
+        self.optimizer.update(params, adjusted)
