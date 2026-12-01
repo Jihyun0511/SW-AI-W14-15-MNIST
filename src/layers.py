@@ -49,8 +49,13 @@ class Affine:
             x (4, 784) @ W (784, 128) -> (4, 128), 여기에 b (128,)가 각 행에 더해집니다.
         """
         # TODO 1: backward에서 다시 써야 하므로 입력 x를 self.x에 저장하세요.
+        # 완전연결층 순전파: 입력 전체의 가중합을 뉴런마다 계산함
+        # backward에서 dW = x.T @ dout 계산에 필요하므로 입력을 저장함
+        self.x = x
         # TODO 2: x @ W + b 를 계산해 반환하세요. b는 broadcasting으로 모든 행에 더해집니다.
-        raise NotImplementedError("Affine.forward를 구현하세요.")
+        # (B, in) @ (in, out) = (B, out), b는 브로드캐스트로 모든 행에 더해짐
+        out = x @ self.W + self.b
+        return out
 
     def backward(self, dout):
         """
@@ -68,10 +73,20 @@ class Affine:
             dW.shape == W.shape, db.shape == b.shape, dx.shape == x.shape
         """
         # TODO 1: self.dW를 계산하세요. forward에서 저장한 x와 dout을 사용합니다.
+        # 완전연결층 역전파: 내 파라미터의 기울기 계산 + 앞 층에 넘길 기울기 계산
+        # W의 기울기 = 입력 x × dout을 샘플마다 합한 값, shape은 W와 같음 (in, out)
+        self.dW = self.x.T @ dout
+
         # TODO 2: self.db를 계산하세요. bias는 batch의 모든 샘플에 더해졌으므로
-        #         gradient는 batch 방향으로 합쳐야 합니다.
+        #gradient는 batch 방향으로 합쳐야 합니다.
+         # b는 모든 샘플에 똑같이 더해졌으므로 batch 방향(axis=0)으로 합침, shape은 b와 같음 (out,)
+        self.db = np.sum(dout, axis=0)
+
         # TODO 3: dx를 계산해 반환하세요.
-        raise NotImplementedError("Affine.backward를 구현하세요.")
+         # 앞 층으로 넘길 기울기 = dout × 가중치, shape은 x와 같음 (B, in)
+        dx = dout @ self.W.T
+        return dx
+
 
 
 class BatchNorm:

@@ -50,7 +50,23 @@ class SoftmaxWithLoss:
         검증: 모든 logits가 0이면 확률이 모두 1/10이므로 손실은 ln(10) = 2.3026 이 됩니다.
         """
         # TODO: 위 1~4 순서대로 구현하세요.
-        raise NotImplementedError("SoftmaxWithLoss.forward를 구현하세요.")
+        # 채점 단계: 점수(logits)를 확률로 바꾸고, 정답 확률로 벌점(loss)을 매김
+        # 1) 행마다 최댓값을 빼서 exp 오버플로 방지함 (확률 결과는 같음)
+        shifted = logits - np.max(logits, axis=1, keepdims=True)
+        # 2) exp로 양수로 만든 뒤 행 합으로 나눠 확률로 만듦 (각 행의 합 = 1)
+        exp = np.exp(shifted)                                       
+        y_prob = exp / np.sum(exp, axis=1, keepdims=True)           
+
+        # 3) backward의 (확률 - 정답) 계산에 쓰려고 저장함
+        self.y_prob = y_prob
+        self.y_true = y_true
+
+        # 4) 정답 칸 확률만 꺼내 -log의 batch 평균을 냄 = 교차 엔트로피
+        batch_size = logits.shape[0]
+        p = y_prob[np.arange(batch_size), y_true]   # 행 번호와 정답 칸을 짝지어 꺼냄               
+        p = np.clip(p, 1e-7, 1.0)   # log(0) 방지, 평소 값은 그대로 둠                                   
+        loss = -np.mean(np.log(p))                                  
+        return loss
 
     def backward(self):
         """
@@ -69,4 +85,14 @@ class SoftmaxWithLoss:
         검증: dx의 전체 합은 0에 가까워야 합니다. 왜 그런지 설명할 수 있어야 합니다.
         """
         # TODO: 위 1~3 순서대로 구현하세요.
-        raise NotImplementedError("SoftmaxWithLoss.backward를 구현하세요.")
+        # 역전파 출발점: 정답 칸은 올리고 오답 칸은 내리라는 첫 기울기를 만듦
+        # 고치는 것 없이 기울기만 계산해서 Affine2로 넘김
+        batch_size = self.y_true.shape[0]
+
+        # 저장한 확률을 복사함 (원본 보호)
+        dx = self.y_prob.copy()          
+        # 정답 칸에서 1을 뺌 = (확률 - 정답 one-hot)                  
+        dx[np.arange(batch_size), self.y_true] -= 1     
+        # forward에서 batch 평균을 냈으므로 batch_size로 나눔   
+        dx = dx / batch_size                               
+        return dx   

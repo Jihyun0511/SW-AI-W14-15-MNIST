@@ -44,7 +44,11 @@ class SGD:
             배열 내용을 직접 바꾸는 방식으로 구현하세요. (예: -= 연산자)
         """
         # TODO: params의 모든 key에 대해 gradient 반대 방향으로 제자리 갱신하세요.
-        raise NotImplementedError("SGD.update를 구현하세요.")
+        # 실제로 모델을 고치는 유일한 단계: 기울기 반대 방향으로 lr만큼 이동함
+        # W1, b1, W2, b2 모두 갱신함
+        for key in params:            
+            # -=로 제자리 갱신함 (Affine이 params와 같은 배열을 공유하므로 새 배열 대입하면 반영 안 됨)             
+            params[key] -= self.lr * grads[key]
 
 
 class Adam:

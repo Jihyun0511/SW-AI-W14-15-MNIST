@@ -56,8 +56,6 @@ def train(model, criterion, optimizer, x_train, y_train,
     Returns:
         loss_history: epoch별 평균 손실 리스트
     """
-    # 아래 한 줄은 구현을 시작할 때 삭제하세요.
-    raise NotImplementedError("train()의 TODO 1~4를 구현하세요.")
 
     rng = np.random.default_rng(seed)
     loss_history = []
@@ -69,15 +67,23 @@ def train(model, criterion, optimizer, x_train, y_train,
         for x_batch, y_batch in iterate_minibatches(x_train, y_train, batch_size, rng=rng):
             # TODO 1 (Forward): model에 x_batch를 학습 모드로 통과시켜 logits를 얻으세요.
             #                   힌트: model.forward(..., train=True)
-            logits = None
+            # 1. Forward: 이미지 → logits, 각 층이 backward용 값(x, mask)을 저장함
+            logits = model.forward(x_batch, train=True)
 
             # TODO 2 (Loss): criterion으로 logits와 y_batch의 손실을 계산해 loss에 담으세요.
-            loss = None
+            # 2. Loss: logits와 정답으로 벌점 계산, 확률과 정답을 저장함
+            loss = criterion.forward(logits, y_batch)
 
             # TODO 3 (Backward): criterion.backward()로 출력층 gradient를 만든 뒤
             #                    model.backward()에 넘기세요. 이 호출로 model.grads가 채워집니다.
+            # 3. Backward: 출발 기울기를 만들고 Affine2 → ReLU → Affine1 순서로 거꾸로 전파함
+            #    이 호출로 model.grads에 dW1, db1, dW2, db2가 채워짐
+            dout = criterion.backward()
+            model.backward(dout)
 
             # TODO 4 (Update): optimizer로 model.params를 model.grads만큼 갱신하세요.
+            # 4. Update: grads를 이용해 params를 기울기 반대 방향으로 고침
+            optimizer.update(model.params, model.grads)
 
             batch_losses.append(loss)
 

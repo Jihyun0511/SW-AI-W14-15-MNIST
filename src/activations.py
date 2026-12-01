@@ -34,8 +34,14 @@ class ReLU:
         주의: 입력 배열 x를 직접 수정하지 마세요. 복사한 배열을 수정해 반환합니다.
         """
         # TODO 1: x <= 0 인 위치를 self.mask에 저장하세요. (backward에서 사용합니다)
+        # 비선형 활성화: 양수는 통과, 0 이하는 0으로 막음
+        # 막힌 위치를 기억해 둠 (backward에서 같은 위치의 기울기를 막는 데 씀)
+        self.mask = (x <= 0)
         # TODO 2: x를 복사한 뒤 mask 위치를 0으로 만들어 반환하세요.
-        raise NotImplementedError("ReLU.forward를 구현하세요.")
+        # 원본 x를 바꾸지 않도록 복사본에서 작업함
+        out = x.copy()
+        out[self.mask] = 0
+        return out
 
     def backward(self, dout):
         """
@@ -47,5 +53,9 @@ class ReLU:
 
         생각해 볼 점: 왜 forward의 mask를 그대로 재사용할 수 있을까요?
         """
+        # ReLU 역전파: forward 때 통과한 칸은 기울기 그대로(배율 1), 막힌 칸은 0(배율 0)
+        # 파라미터가 없어서 고칠 것 없이 걸러서 앞 층으로 넘기기만 함
         # TODO: forward에서 저장한 self.mask를 이용해 gradient가 흐를 위치만 남기세요.
-        raise NotImplementedError("ReLU.backward를 구현하세요.")
+        dx = dout.copy()
+        dx[self.mask] = 0 
+        return dx
